@@ -7,3 +7,6 @@ __pycache__/
 dist/
 .pypirc
 *.egg-info
+
+# test.
+tests/output_json_dir

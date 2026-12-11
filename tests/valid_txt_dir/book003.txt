@@ -1,0 +1,34 @@
+{
+  "books": [
+    {
+      "bookId": 111,
+      "title": "Moby-Dick",
+      "author": "Herman Melville",
+      "publishYear": 1851
+    },
+    {
+      "bookId": 112,
+      "title": "Wuthering Heights",
+      "author": "Emily Brontë",
+      "publishYear": 1847
+    },
+    {
+      "bookId": 113,
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë",
+      "publishYear": 1847
+    },
+    {
+      "bookId": 114,
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury",
+      "publishYear": 1953
+    },
+    {
+      "bookId": 115,
+      "title": "Brave New World",
+      "author": "Aldous Huxley",
+      "publishYear": 1932
+    }
+  ]
+}

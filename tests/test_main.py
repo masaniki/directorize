@@ -1,124 +1,51 @@
+import pytest
+import json
 from pathlib import Path
-import sys
 
-#sys.pathを弄る。
-projectDir=Path(__file__).parent.parent.parent
-sys.path.append(str(projectDir))
+import directorize
 
-from library import module1
+def lintJson(txtPath:Path):
+  """
+  @Summ: text fileに記述された内容がjsonか否かをcheckする関数。
 
-testDir=Path(__file__).parent/"test"
-
-def test_example_file(exampleName:str,outName:str=None,isTest:bool=None)->bool:
-    """
-    Abst: 1つの事例をtestする関数。
-
-    Expl: 入力dataや出力dataがfileの場合。
-
-    Args:
-        exampleName(str): test caseのdirecotry名。
-        outName(str): 出力先のfile名。拡張子は不要。
-        isTest(bool): 期待出力と実際出力を比較する⇒True。
-    Returns:
-        bool: 期待通りの出力⇒True。
-    """
-    if(outName is None):
-        outName="output"
-    if(isTest is None):
-        isTest=True
-    exampleDir=testDir/exampleName
-    inFile=exampleDir/"input.txt"
-    outFile=exampleDir/f"{outName}.txt"
-    expFile=exampleDir/"expected.txt"
-    parser1=module1()
-    tree=parser1.parseFromFile(inFile)
-    with open(outFile,mode="w",encoding="utf-8") as f:
-        f.write(tree.pretty())
-    if(isTest):
-        with open(outFile,mode="r",encoding="utf-8") as f:
-            outText=f.read()
-        with open(expFile,mode='r',encoding="utf-8") as f:
-            expText=f.read()
-        return outText==expText
-
-def test_example_dir(exampleName:str,outName:str=None,isTest:bool=None)->bool:
-    """
-    Abst: 1つの事例をtestする関数。
-
-    Expl: 入力dataや出力dataがdirectoryの場合。
-
-    Args:
-        exampleName(str): test caseのdirecotry名。
-        outName(str): 出力先のfile名。拡張子は不要。
-        isTest(bool): 期待出力と実際出力を比較する⇒True。
-    Returns:
-        bool: 期待通りの出力⇒True。
-    """
-    if(outName is None):
-        outName="output"
-    if(isTest is None):
-        isTest=True
-    exampleDir=testDir/exampleName
-    inDir=exampleDir/"in"
-    inFile=inDir/"in.txt"
-    outDir=exampleDir/f"{outName}"
-    if(not outDir.is_dir()):
-        outDir.mkdir()
-    outFile=outDir/"out.txt"
-    expDir=exampleDir/"exp"
-    expFile=expDir/"exp.txt"
-    parser1=module1()
-    tree=parser1.parseFromFile(inFile)
-    with open(outFile,mode="w",encoding="utf-8") as f:
-        f.write(tree.pretty())
-    if(isTest):
-        with open(outFile,mode="r",encoding="utf-8") as f:
-            outText=f.read()
-        with open(expFile,mode='r',encoding="utf-8") as f:
-            expText=f.read()
-        return outText==expText   
+  @Desc:
+  - jsonに変換できない時は例外が出る。
+  """
+  with open(txtPath,mode="r",encoding="utf-8") as f:
+    text=f.read()
+  jsonDict=json.loads(text)
+  print(jsonDict)
+  return True
 
 
-def test_all(outName:str=None,isTest:bool=None)->dict:
-    """
-    Abst: 全てのtest caseをtestする関数。
+def translateJson(txtPath:Path,jsonPath:Path):
+  """
+  @Summ: text fileに記述された内容をjsonへ変換する関数。
+  """
+  with open(txtPath,mode="r",encoding="utf-8") as f:
+    text=f.read()
+  jsonDict=json.loads(text)
+  with open(jsonPath,mode="w",encoding="utf-8") as f:
+    json.dump(jsonDict,f,ensure_ascii=False)
 
-    Args:
-        outName(str): 出力先のfile名。拡張子は不要。
-        isTest(bool): 期待出力と実際出力を比較する⇒True。
-    Returns:
-        dict: {testCase名(str):真理値(bool)}
-    """
-    resultDict={}
-    for exampleDir in testDir.iterdir():
-        exampleName=exampleDir.name
-        result=test_example_dir(exampleName,outName=outName,isTest=isTest)
-        resultDict[exampleName]=result
-    return resultDict
+def test_valid_lint():
+  oldDirPath=Path(r"tests\valid_txt_dir")
+  directorize.lintDFS(oldDirPath,".txt",lintJson)
 
-def test_clear(deleteList:list):
-    """
-    Abst: test caseのdirectoryを綺麗にする関数。
+def test_invalid_lint():
+  oldDirPath=Path(r"tests\invalid_txt_dir")
+  with pytest.raises as e:
+    directorize.lintDFS(oldDirPath,".txt",lintJson)
 
-    Expl: fileの削除にしか対応していない。
+def test_translator():
+  oldDirPath=Path(r"tests\valid_txt_dir")
+  newDirPath=Path(r"tests\output_json_dir")
+  directorize.lintDFS(oldDirPath,".txt",newDirPath,".json",translateJson)
 
-    Notes: blacklist方式にすることで、意図しないfile削除を起こさないようにしている。
-
-    Args:
-        deleteList(list): 削除するfile名のlist。file名はexample directoryからの相対pathで指定する。
-    """
-    for exampleDir in testDir.iterdir():
-        for fileDir in exampleDir.iterdir():
-            fileName=fileDir.name
-            if(fileName in deleteList):
-                fileDir.unlink()
-
+  
 
 if(__name__=="__main__"):
-    tup=("case2", 70)
-    x=tup[0]
-    y=tup[1]
-    test_example_file("case01","out",isTest=False)
-    # test_all("out",isTest=False)
-
-
+  validOldPath=r"tests\invalid_txt_dir\book001.txt"
+  invalidOldPath=r"tests\invalid_txt_dir\invalid_book004.txt"
+  invalidOldPath=r"tests\invalid_txt_dir\invalid_book004.txt"
+  lintJson(invalidOldPath)

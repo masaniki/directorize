@@ -1,0 +1,34 @@
+{
+  "books": [
+    {
+      "bookId": 116,
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "publishYear": 1862
+    },
+    {
+      "bookId": 117,
+      "title": "Don Quixote",
+      "author": "Miguel de Cervantes",
+      "publishYear": 1605
+    },
+    {
+      "bookId": 118,
+      "title": "Frankenstein",
+      "author": "Mary Shelley",
+      "publishYear": 1818
+    },
+    {
+      "bookId": 119,
+      "title": "The Metamorphosis",
+      "author": "Franz Kafka",
+      "publishYear": 1915
+    },
+    {
+      "bookId": 120,
+      "title": "Animal Farm",
+      "author": "George Orwell",
+      "publishYear": 1945
+    }
+  ]
+}

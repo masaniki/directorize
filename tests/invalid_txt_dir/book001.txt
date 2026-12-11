@@ -1,0 +1,34 @@
+{
+  "books": [
+    {
+      "bookId": 101,
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "publishYear": 1960
+    },
+    {
+      "bookId": 102,
+      "title": "1984",
+      "author": "George Orwell",
+      "publishYear": 1949
+    },
+    {
+      "bookId": 103,
+      "title": "Harry Potter and the Philosopher's Stone",
+      "author": "J.K. Rowling",
+      "publishYear": 1997
+    },
+    {
+      "bookId": 104,
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "publishYear": 1813
+    },
+    {
+      "bookId": 105,
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "publishYear": 1925
+    }
+  ]
+}

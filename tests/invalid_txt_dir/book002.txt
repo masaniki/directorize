@@ -1,0 +1,35 @@
+{
+  "books":
+  [
+    {
+      "bookId": 106,
+      "title": "The Catcher in the Rye",
+      "author": "J.D. Salinger",
+      "publishYear": 1951
+    },
+    {
+      "bookId": 107,
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "publishYear": 1937
+    },
+    {
+      "bookId": 108,
+      "title": "One Hundred Years of Solitude",
+      "author": "Gabriel García Márquez",
+      "publishYear": 1967
+    },
+    {
+      "bookId": 109,
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky",
+      "publishYear": 1866
+    },
+    {
+      "bookId": 110,
+      "title": "The Little Prince",
+      "author": "Antoine de Saint-Exupéry",
+      "publishYear": 1943
+    }
+  ]
+}
