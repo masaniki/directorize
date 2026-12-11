@@ -17,8 +17,6 @@ license = "MIT"
 license-files = ["LICENSE.txt"]
 keywords = <{@Summ: PyPI上の検索に引っかかるためのkeyword., @Desc:homepageのmetadataの所に記載される。, @Type: String型Lsit}>
 
-[project.scripts]
-<{@Summ: cli applicationのcommand名, @Type:String}> = "<srcからの相対path>:<cliによって実行する関数名>"
 
 [project.urls]
 Homepage = <{@Summ: projectのhomepage, @Type: URL, @Feat: 主に個人のhomepage}>
