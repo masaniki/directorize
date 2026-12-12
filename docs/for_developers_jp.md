@@ -19,9 +19,14 @@
 
 docker上での環境構築。
 
-`docker build . -t directorize`
-
-`docker run -it directorize`
+```
+docker build . -t directorize
+docker run -it directorize
+----docker environment----
+pip install -r requirements.txt
+pip install .
+pytest tests/test_main.py
+```
 
 ## build
 
