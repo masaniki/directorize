@@ -5,4 +5,4 @@ str01={"appple":1, "banana":2, "orange":3}
 with open("sample.txt",mode="w",encoding="utf-8") as f:
   print(type(f))
   jsonStr01=json.dump(str01,f,indent="abc")
-print(type(jsonStr01))
+# print(type(jsonStr01))
