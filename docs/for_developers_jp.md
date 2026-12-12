@@ -19,9 +19,9 @@
 
 docker上での環境構築。
 
-`docker build . directorize`
+`docker build . -t directorize`
 
-`docker run --it directorize`
+`docker run -it directorize`
 
 ## build
 

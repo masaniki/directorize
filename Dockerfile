@@ -1,4 +1,5 @@
 FROM python:3.11
-CMD ["/bin/bash"]
-RUN mkdir myapp
 COPY . /myapp
+WORKDIR /myapp
+CMD ["/bin/bash"]
+# RUN pip install -r requirements.txt
