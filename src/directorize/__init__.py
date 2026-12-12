@@ -1,7 +1,7 @@
 
-from .dirctorize_funcs import lintDFS, translateDFS
+from .dirctorize_funcs import fileToError, fileToFile
 
 __all__=[
-  lintDFS,
-  translateDFS
+  fileToError,
+  fileToFile
 ]

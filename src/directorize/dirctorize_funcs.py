@@ -1,9 +1,9 @@
 
 from pathlib import Path
 
-def lintDFS(dirName:Path,ext:str,linter,*args,**kwds):
+def fileToError(dirName:Path,ext:str,linter,*args,**kwds):
   """
-  @Summ: directoryを深さ優先探索して、静的構文解析する関数。
+  @Summ: fileを入力して例外を出す関数の拡張。
 
   @Args:
     dirName:
@@ -11,7 +11,7 @@ def lintDFS(dirName:Path,ext:str,linter,*args,**kwds):
     ext:
       @Summ: linterに入力するfileの拡張子。
       @Desc:
-      - 拡張子は`.`を含む形式にすること。
+      - 拡張子は`.`を含まない形式にすること。
     linter:
       @Summ: file単体を検証する関数。
       @Desc:
@@ -21,18 +21,18 @@ def lintDFS(dirName:Path,ext:str,linter,*args,**kwds):
   dirPath=__lintFileName(dirName)
   for childPath in dirPath.iterdir():
     if(childPath.is_dir()):
-      lintDFS(childPath,linter,*args,**kwds)
+      fileToError(childPath,linter,*args,**kwds)
     else:
-      if(childPath.suffix==ext):
+      if(childPath.suffix==f".{ext}"):
         print(f"open: {childPath}")
         linter(childPath,*args,**kwds)
       else:
         continue
 
 
-def translateDFS(oldDirName:str|Path,oldExt:str,newDirName:str|Path,newExt:str,translator,*args,**kwds):
+def fileToFile(oldDirName:str|Path,oldExt:str,newDirName:str|Path,newExt:str,translator,*args,**kwds):
   """
-  @Summ: directoryを深さ優先探索して、別のdirectoryへ移行する関数。
+  @Summ: fileを入力して、fileを出力する関数の拡張。
 
   @Args:
     oldDirName:
@@ -40,13 +40,13 @@ def translateDFS(oldDirName:str|Path,oldExt:str,newDirName:str|Path,newExt:str,t
     oldExt:
       @Summ: translatorに入力するfileの拡張子。
       @Desc:
-      - 拡張子は`.`を含む形式にすること。
+      - 拡張子は`.`を含まない形式にすること。
     newDirName:
       @Summ: 移行後のfileを格納するdirectory名。
     newExt:
       @Summ: translatorで出力するfileの拡張子。
       @Desc:
-      - 拡張子は`.`を含む形式にすること。
+      - 拡張子は`.`を含まない形式にすること。
     translator:
       @Summ: fileを加工して、別のfileを出力する関数。
       @Desc:
@@ -60,10 +60,10 @@ def translateDFS(oldDirName:str|Path,oldExt:str,newDirName:str|Path,newExt:str,t
   for childOldPath in oldDirPath.iterdir():
     if(childOldPath.is_dir()):
       newDir=newDirPath/childOldPath.name
-      translateDFS(childOldPath,newDir,translator,*args,**kwds)
+      fileToFile(childOldPath,newDir,translator,*args,**kwds)
     else:
-      if(childOldPath.suffix==oldExt):
-        newYamlFile=newDirPath/f"{childOldPath.stem}{newExt}"
+      if(childOldPath.suffix==f".{oldExt}"):
+        newYamlFile=newDirPath/f"{childOldPath.stem}.{newExt}"
         # print(f"open: {newYamlFile}")
         translator(childOldPath,newYamlFile,*args,**kwds)
       else:

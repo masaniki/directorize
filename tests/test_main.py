@@ -29,18 +29,18 @@ def translateJson(txtPath:Path,jsonPath:Path):
 
 def test_valid_lint():
   oldDirPath=Path(r"tests/valid_txt_dir")
-  directorize.lintDFS(oldDirPath,".txt",lintJson)
+  directorize.fileToError(oldDirPath,"txt",lintJson)
 
 def test_invalid_lint():
   oldDirPath=Path(r"tests/invalid_txt_dir")
   with pytest.raises(json.decoder.JSONDecodeError) as e:
-    directorize.lintDFS(oldDirPath,".txt",lintJson)
+    directorize.fileToError(oldDirPath,"txt",lintJson)
 
 def test_translator():
   oldDirPath=Path(r"tests/valid_txt_dir")
   newDirPath=Path(r"tests/output_json_dir")
   expectedDirPath=Path(r"tests/expected_json_dir")
-  directorize.translateDFS(oldDirPath,".txt",newDirPath,".json",translateJson)
+  directorize.fileToFile(oldDirPath,"txt",newDirPath,"json",translateJson)
   for expectedChildPath in expectedDirPath.iterdir():
     newChildPath=newDirPath/f"{expectedChildPath.name}"
     with open(newChildPath,mode="r",encoding="utf-8") as f:
