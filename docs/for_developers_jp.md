@@ -15,6 +15,13 @@
 - indentは半角空白*2。
 - semantic sapceは最低限にする。
 
+## docker environment
+
+docker上での環境構築。
+
+`docker build . directorize`
+
+`docker run --it directorize`
 
 ## build
 

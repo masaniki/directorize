@@ -30,19 +30,19 @@ def lintDFS(dirName:Path,ext:str,linter,*args,**kwds):
         continue
 
 
-def translateDFS(oldDirName:str|Path,newDirName:str|Path,oldExt:str,newExt:str,translator,*args,**kwds):
+def translateDFS(oldDirName:str|Path,oldExt:str,newDirName:str|Path,newExt:str,translator,*args,**kwds):
   """
   @Summ: directoryを深さ優先探索して、別のdirectoryへ移行する関数。
 
   @Args:
     oldDirName:
       @Summ: 移行前のfileを格納するdirectory名。
-    newDirName:
-      @Summ: 移行後のfileを格納するdirectory名。
     oldExt:
       @Summ: translatorに入力するfileの拡張子。
       @Desc:
       - 拡張子は`.`を含む形式にすること。
+    newDirName:
+      @Summ: 移行後のfileを格納するdirectory名。
     newExt:
       @Summ: translatorで出力するfileの拡張子。
       @Desc:
@@ -64,7 +64,7 @@ def translateDFS(oldDirName:str|Path,newDirName:str|Path,oldExt:str,newExt:str,t
     else:
       if(childOldPath.suffix==oldExt):
         newYamlFile=newDirPath/f"{childOldPath.stem}{newExt}"
-        print(f"open: {newYamlFile}")
+        # print(f"open: {newYamlFile}")
         translator(childOldPath,newYamlFile,*args,**kwds)
       else:
         continue
@@ -78,7 +78,7 @@ def __lintFileName(filename:str)->Path:
       @Summ: path名。
       @Type: Str
   """
-  if(type(filename)==Path):
+  if(isinstance(filename,Path)):
     return filename
   elif(type(filename)==str):
     filePath=Path(filename)

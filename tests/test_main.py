@@ -17,7 +17,6 @@ def lintJson(txtPath:Path):
   print(jsonDict)
   return True
 
-
 def translateJson(txtPath:Path,jsonPath:Path):
   """
   @Summ: text fileに記述された内容をjsonへ変換する関数。
@@ -26,26 +25,35 @@ def translateJson(txtPath:Path,jsonPath:Path):
     text=f.read()
   jsonDict=json.loads(text)
   with open(jsonPath,mode="w",encoding="utf-8") as f:
-    json.dump(jsonDict,f,ensure_ascii=False)
+    json.dump(jsonDict,f,ensure_ascii=False,indent=2)
 
 def test_valid_lint():
-  oldDirPath=Path(r"tests\valid_txt_dir")
+  oldDirPath=Path(r"tests/valid_txt_dir")
   directorize.lintDFS(oldDirPath,".txt",lintJson)
 
 def test_invalid_lint():
-  oldDirPath=Path(r"tests\invalid_txt_dir")
-  with pytest.raises as e:
+  oldDirPath=Path(r"tests/invalid_txt_dir")
+  with pytest.raises(json.decoder.JSONDecodeError) as e:
     directorize.lintDFS(oldDirPath,".txt",lintJson)
 
 def test_translator():
-  oldDirPath=Path(r"tests\valid_txt_dir")
-  newDirPath=Path(r"tests\output_json_dir")
-  directorize.lintDFS(oldDirPath,".txt",newDirPath,".json",translateJson)
-
+  oldDirPath=Path(r"tests/valid_txt_dir")
+  newDirPath=Path(r"tests/output_json_dir")
+  expectedDirPath=Path(r"tests/expected_json_dir")
+  directorize.translateDFS(oldDirPath,".txt",newDirPath,".json",translateJson)
+  for expectedChildPath in expectedDirPath.iterdir():
+    newChildPath=newDirPath/f"{expectedChildPath.name}"
+    with open(newChildPath,mode="r",encoding="utf-8") as f:
+      newJson=json.load(f)
+    with open(expectedChildPath,mode="r",encoding="utf-8") as f:
+      expectedJson=json.load(f)
+    assert newJson==expectedJson
   
 
 if(__name__=="__main__"):
-  validOldPath=r"tests\invalid_txt_dir\book001.txt"
-  invalidOldPath=r"tests\invalid_txt_dir\invalid_book004.txt"
-  invalidOldPath=r"tests\invalid_txt_dir\invalid_book004.txt"
-  lintJson(invalidOldPath)
+  # validOldPath=r"tests/invalid_txt_dir/book001.txt"
+  # invalidOldPath=r"tests/invalid_txt_dir/invalid_book004.txt"
+  # invalidOldPath=r"tests/invalid_txt_dir/invalid_book004.txt"
+  # lintJson(invalidOldPath)
+  test_translator()
+
