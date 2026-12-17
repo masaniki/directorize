@@ -46,7 +46,12 @@ PyPIへのupload
 
 ## Testing
 
-testの仕方を記述する。
+以下のcommandでtestできる。
+
+github actionsでも同じcommandを実行している。
+
+`pytest tests/test_main.py`
+
 
 ## deployment process
 

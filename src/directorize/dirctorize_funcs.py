@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-def fileToError(dirName:Path,ext:str,linter,*args,**kwds):
+def fileToError(dirName:Path,ext:str,linter,*args,printMode:bool=False,**kwds):
   """
   @Summ: fileを入力して例外を出す関数の拡張。
 
@@ -17,20 +17,24 @@ def fileToError(dirName:Path,ext:str,linter,*args,**kwds):
       @Desc:
       - file名を引数とする関数。
       @Type: Function
+    printMode:
+      @Summ: 実行過程を標準出力する時にtrue.
+      @Default: false
   """
   dirPath=__lintFileName(dirName)
   for childPath in dirPath.iterdir():
     if(childPath.is_dir()):
-      fileToError(childPath,linter,*args,**kwds)
+      fileToError(childPath,linter,*args,printMode=printMode,**kwds)
     else:
       if(childPath.suffix==f".{ext}"):
-        print(f"open: {childPath}")
+        if(printMode):
+          print(f"open: {childPath}")
         linter(childPath,*args,**kwds)
       else:
         continue
 
 
-def fileToFile(oldDirName:str|Path,oldExt:str,newDirName:str|Path,newExt:str,translator,*args,**kwds):
+def fileToFile(oldDirName:str|Path,oldExt:str,newDirName:str|Path,newExt:str,translator,*args,printMode:bool=False,**kwds):
   """
   @Summ: fileを入力して、fileを出力する関数の拡張。
 
@@ -52,6 +56,9 @@ def fileToFile(oldDirName:str|Path,oldExt:str,newDirName:str|Path,newExt:str,tra
       @Desc:
       - 古いfile名と新しいfile名を引数とする関数。
       @Type: Function
+    printMode:
+      @Summ: 実行過程を標準出力する時にtrue.
+      @Default: false
   """
   oldDirPath=__lintFileName(oldDirName)
   newDirPath=__lintFileName(newDirName)
@@ -60,11 +67,12 @@ def fileToFile(oldDirName:str|Path,oldExt:str,newDirName:str|Path,newExt:str,tra
   for childOldPath in oldDirPath.iterdir():
     if(childOldPath.is_dir()):
       newDir=newDirPath/childOldPath.name
-      fileToFile(childOldPath,newDir,translator,*args,**kwds)
+      fileToFile(childOldPath,newDir,translator,*args,printMode=printMode,**kwds)
     else:
       if(childOldPath.suffix==f".{oldExt}"):
         newYamlFile=newDirPath/f"{childOldPath.stem}.{newExt}"
-        # print(f"open: {newYamlFile}")
+        if(printMode):
+          print(f"open: {newYamlFile}")
         translator(childOldPath,newYamlFile,*args,**kwds)
       else:
         continue
